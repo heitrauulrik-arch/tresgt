@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "autortp",
+  "version": "${version}",
+  "name": "Auto RTP",
+  "description": "Schickt automatisch /rtp, klickt auf Overworld und stoppt mit Alarm, wenn der Activity Inspector eine Base meldet.",
+  "authors": [
+    "Obsidian"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.obsidian.autortp.AutoRtpClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "autortp.mixins.json"
+  ]
+}
