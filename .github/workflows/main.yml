@@ -1,0 +1,41 @@
+name: Build Auto RTP
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+
+      - name: Projektordner finden
+        run: |
+          FILE=$(find . -name settings.gradle -not -path '*/.git/*' | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "::error::Keine settings.gradle im Repo gefunden."
+            ls -R
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "Projekt liegt in: $DIR"
+          echo "PROJECT_DIR=$DIR" >> $GITHUB_ENV
+
+      - name: Build
+        run: gradle build --no-daemon
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auto-rtp-jar
+          path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
